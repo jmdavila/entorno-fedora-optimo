@@ -10,6 +10,7 @@ logger = get_logger(__name__)
 def main() -> None:
     """
     Punto de entrada principal de la aplicación Ikal.
+    Inicia una sesión interactiva por consola.
     """
 
     print_banner(f"{APP_NAME} v{APP_VERSION}")
@@ -22,22 +23,35 @@ def main() -> None:
         health = get_health_status()
         logger.info(f"Estado general del sistema: {health}")
 
-        prompt = "Explícame qué es una órbita elíptica en física."
-        logger.info(f"Consulta de prueba: {prompt}")
+        print("Ikal está listo para interactuar contigo.")
+        print("Escribe tu consulta y presiona Enter.")
+        print("Para salir, escribe: salir\n")
 
-        response = get_llm_response(prompt)
+        while True:
+            prompt = input("Tú > ").strip()
 
-        print("\nConsulta:")
-        print(prompt)
+            if not prompt:
+                print("Ikal > No se recibió ninguna consulta.")
+                continue
 
-        print("\nRespuesta:")
-        print(response)
+            if prompt.lower() in {"salir", "exit", "quit"}:
+                print("Ikal > Cerrando sesión. Hasta pronto.")
+                logger.info("Sesión finalizada por el usuario.")
+                break
 
-        print("\nAplicación inicializada correctamente.")
+            logger.info(f"Consulta recibida: {prompt}")
+
+            response = get_llm_response(prompt)
+
+            print(f"Ikal > {response}\n")
+
+    except KeyboardInterrupt:
+        print("\nIkal > Sesión interrumpida manualmente.")
+        logger.info("Sesión interrumpida por teclado.")
 
     except Exception as e:
-        logger.error(f"Error durante la inicialización: {e}", exc_info=True)
-        print("Error al iniciar la aplicación.")
+        logger.error(f"Error durante la ejecución: {e}", exc_info=True)
+        print("Ikal > Ocurrió un error durante la ejecución.")
 
 
 if __name__ == "__main__":

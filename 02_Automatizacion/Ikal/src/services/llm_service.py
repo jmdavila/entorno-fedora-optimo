@@ -17,7 +17,7 @@ def generate_mock_response(prompt: str) -> str:
             "Actualmente opero en modo de simulación sin conexión a API."
         )
 
-    if "física" in normalized_prompt:
+    if "física" in normalized_prompt or "fisica" in normalized_prompt:
         return (
             "[RESPUESTA SIMULADA] La física estudia las leyes fundamentales de la naturaleza, "
             "incluyendo materia, energía, espacio, tiempo e interacciones."
@@ -34,6 +34,12 @@ def generate_mock_response(prompt: str) -> str:
         return (
             "[RESPUESTA SIMULADA] Un apiario bien diseñado requiere ubicación adecuada, "
             "fuente de agua, sanidad, flora escalonada y manejo técnico de colmenas."
+        )
+
+    if "telegram" in normalized_prompt:
+        return (
+            "[RESPUESTA SIMULADA] Telegram puede funcionar como interfaz práctica para un asistente, "
+            "permitiendo interacción por mensajes y automatización."
         )
 
     return (
